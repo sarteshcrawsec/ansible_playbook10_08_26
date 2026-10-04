@@ -1,0 +1,11 @@
+---
+- name: Use this playbook to generate the host file
+  hosts: all
+  tasks:
+    - name: copy hosts.j2 into /etc/myhosts
+      ansible.builtin.template:
+        src: /home/desktop/git/ansible_playbook/host.j2
+        dest: /etc/myhosts
+      when: inventory_hostname in groups['dev']
+
+
