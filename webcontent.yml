@@ -1,0 +1,27 @@
+---
+- name: Create a Web content directory 
+  hosts: dev
+  tasks:
+    - name: create a group
+      ansible.builtin.group:
+        name: webdev
+        state: present
+    - name: create a webdev dir
+      ansible.builtin.file:
+        path: /webdev
+        mode: 2755
+        group: webdev
+        state: directory
+    - name: create a soft link
+      ansible.builtin.file:
+        src: /webdev
+        dest: /var/www/html/webdev
+        state: link
+    - name: creat a index.html
+      ansible.builtin.copy:
+        content: "Development\n"
+        dest: /webdev/index.html
+
+    - name: change selinux context
+      command: chcon -R -t httpd_sys_content_t /webdev
+
