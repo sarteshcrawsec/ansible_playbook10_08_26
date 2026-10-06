@@ -1,0 +1,54 @@
+---
+- name: Create and format data logical volume
+  hosts: all
+  become: true
+
+  tasks:
+
+    - name: Gather LVM facts
+      community.general.lvg:
+        vg: research
+        state: present
+      check_mode: true
+      register: research_vg
+      failed_when: false
+      changed_when: false
+
+    - name: Stop when research VG does not exist
+      ansible.builtin.debug:
+        msg: "volume group does not exist"
+      when: research_vg.failed
+
+    - name: Create 1500 MiB logical volume
+      community.general.lvol:
+        vg: research
+        lv: data
+        size: 1500m
+      register: lv_result
+      when: not research_vg.failed
+      failed_when: false
+
+    - name: Display insufficient space message
+      ansible.builtin.debug:
+        msg: "Could not create logical volume of that size"
+      when:
+        - not research_vg.failed
+        - lv_result.failed
+
+    - name: Create 800 MiB logical volume
+      community.general.lvol:
+        vg: research
+        lv: data
+        size: 800m
+      when:
+        - not research_vg.failed
+        - lv_result.failed
+
+    - name: Format data LV with ext4
+      ansible.builtin.filesystem:
+        fstype: ext4
+        dev: /dev/research/data
+      when:
+        - not research_vg.failed
+        - lv_result is succeeded or lv_result.failed
+

@@ -1,0 +1,11 @@
+user2:
+  - name: ravi
+    job: developer
+    uid: 2000
+  - name: iqbal
+    job: manager
+    uid: 3000
+  - name: lokesh
+    job: manager
+    uid: 4000
+

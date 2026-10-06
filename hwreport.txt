@@ -1,0 +1,6 @@
+HOST={{ ansible_hostname }}
+MRMORY={{ ansible_memtotal_mb }}
+BIOS={{ ansible_bios_version }}
+VDA_Size={{ ansible_devices.sda.size }}
+VDB_Size={{ ansible_devices.sdb.size }}
+

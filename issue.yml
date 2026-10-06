@@ -1,0 +1,22 @@
+---
+- name: Modify file content  
+  hosts: all
+  tasks:
+    - name: update the content on dev machine
+      ansible.builtin.copy:
+        content: "Development"
+        dest: /etc/issue
+      when: inventory_hostname in groups['dev']
+
+    - name: update the content on test machine
+      ansible.builtin.copy:
+        content: "Test"
+        dest: /etc/issue
+      when: inventory_hostname in groups['test']
+
+    - name: update the content on prod machine
+      ansible.builtin.copy:
+        content: "Prod"
+        dest: /etc/issue
+      when: inventory_hostname in groups['prod']
+

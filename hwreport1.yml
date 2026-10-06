@@ -1,0 +1,46 @@
+---
+- name: Generate hardware report
+  hosts: all
+  gather_facts: true
+
+  tasks:
+
+    - name: Download hardware report template
+      ansible.builtin.get_url:
+        url: http://content.example.com/materials/hwreport.empty
+        dest: /root/hwreport.txt
+        mode: '0644'
+        force: true
+
+    - name: Set inventory hostname
+      ansible.builtin.replace:
+        path: /root/hwreport.txt
+        regexp: 'HOST'
+        replace: "{{ inventory_hostname }}"
+
+    - name: Set total memory
+      ansible.builtin.replace:
+        path: /root/hwreport.txt
+        regexp: 'MEMORY'
+        replace: "{{ ansible_memtotal_mb | string }}"
+
+    - name: Set BIOS version
+      ansible.builtin.replace:
+        path: /root/hwreport.txt
+        regexp: 'BIOS'
+        replace: "{{ ansible_bios_version | default('NONE', true) }}"
+
+    - name: Set vda size
+      ansible.builtin.replace:
+        path: /root/hwreport.txt
+        regexp: 'VDA_Size'
+        replace: "{{ ansible_devices.vda.size | default('NONE', true) }}"
+
+    - name: Set vdb size
+      ansible.builtin.replace:
+        path: /root/hwreport.txt
+        regexp: 'VDB_Size'
+        replace: "{{ ansible_devices.vdb.size | default('NONE', true) }}"
+
+
+

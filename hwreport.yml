@@ -1,0 +1,14 @@
+---
+- name: Generate a hardware report  
+  hosts: all
+  tasks:
+    - block:
+        - name: copy first file
+          ansible.builtin.template: 
+            src: /home/desktop/git/ansible_playbook/hwreport.txt
+            dest: /root/hwreport.txt
+      rescue:        
+        - name: copy  second file
+          ansible.builtin.template: 
+            src: /home/desktop/git/ansible_playbook/hwreport.txt2
+            dest: /root/hwreport.txt

@@ -1,0 +1,11 @@
+---
+- name: use of cron 
+  hosts: all
+  tasks:
+    - name: run task using cron 
+      ansible.builtin.cron:
+        name: run logger
+        user: greg
+        minute: "*/2"
+        job: 'logger "Ex294 in Progress"'
+        state: present

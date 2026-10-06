@@ -1,0 +1,42 @@
+- name: Create group and user on dev and test 
+  hosts: dev test
+  vars_files:
+    - /home/desktop/git/ansible_playbook/locker.yml
+    - /home/desktop/git/ansible_playbook/user_list2.yml
+  tasks:
+    - name: create a devops group 
+      ansible.builtin.group:
+        name: devops
+        state: present
+    - name: create a user and add this is devops group
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        state: present
+        group: devops
+        password_expire_max: 30
+        password: "{{ pw_developer | password_hash('sha512') }}"
+      with_items: "{{ user2 }}"
+      when: item.job == "developer"
+
+- name: Create group and user on prod
+  hosts:  prod
+  vars_files:
+    - /home/desktop/git/ansible_playbook/locker.yml
+    - /home/desktop/git/ansible_playbook/user_list2.yml
+  tasks:
+    - name: create a opsmgr group
+      ansible.builtin.group:
+        name: opsmgr
+        state: present
+    - name: create a user and add this is devops group
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        state: present
+        group: opsmgr
+        password_expire_max: 30
+        password: "{{ pw_manager | password_hash('sha512') }}"
+      with_items: "{{ user2 }}"
+      when: item.job == "manager"
+
+
+

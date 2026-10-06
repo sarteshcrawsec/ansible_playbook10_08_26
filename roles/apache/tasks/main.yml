@@ -1,0 +1,23 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for apache
+
+- name: install httpd package
+  ansible.builtin.yum:
+    name: httpd
+    state: present
+- name: start and enable httpd service
+  ansible.builtin.service:
+    name: httpd
+    state: started
+    enabled: true
+- name: start and enable firewalld service
+  ansible.builtin.service:
+    name: firewalld
+    state: started
+    enabled: true
+- name: copy index.html.j2 into /var/www/html/index.html
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+
